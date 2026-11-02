@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Game Reaper — Closed Beta Access</title>
+  <meta name="description" content="Portal akses resmi pengujian Closed Beta Game Reaper untuk perangkat Android." />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #121215;
+      --bg-surface-hover: #18181c;
+      --bg-elevated: #1c1c21;
+      --border-subtle: #27272a;
+      --border-focus: #3f3f46;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-primary: #ffffff;
+      --status-green: #10b981;
+      --status-amber: #f59e0b;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* Top System Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text-primary);
+      color: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: #34d399;
+      letter-spacing: 0.02em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--status-green);
+      box-shadow: 0 0 8px var(--status-green);
+    }
+
+    /* Header Section */
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Metadata Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background-color: var(--border-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .meta-cell {
+      background-color: var(--bg-surface);
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Steps Section */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .section-Caption {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .step-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      position: relative;
+    }
+
+    .step-card.active {
+      border-color: #52525b;
+      background-color: var(--bg-surface-hover);
+    }
+
+    .step-card.completed {
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .step-card.completed .step-number {
+      background-color: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .step-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .step-card.active .step-btn {
+      background-color: var(--accent-primary);
+      color: var(--bg-base);
+      border-color: var(--accent-primary);
+    }
+
+    .step-btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.65;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Notice Card */
+    .notice-card {
+      background-color: rgba(245, 158, 11, 0.05);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 28px;
+    }
+
+    .notice-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fbbf24;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notice-list li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .notice-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .copy-url-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* In-App Browser (TikTok) Interceptor Modal */
+    .webview-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px 28px;
+    }
+
+    .webview-overlay.show {
+      display: flex;
+    }
+
+    .menu-pointer {
+      align-self: flex-end;
+      background-color: var(--bg-elevated);
+      border: 1px solid #3f3f46;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 280px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: floatPointer 2s ease-in-out infinite;
+    }
+
+    @keyframes floatPointer {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .menu-pointer-text {
+      font-size: 12px;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .webview-sheet {
+      background-color: var(--bg-surface);
+      border: 1px solid #3f3f46;
+      border-radius: 16px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .sheet-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .primary-intent-btn {
+      width: 100%;
+      padding: 13px 16px;
+      background-color: var(--text-primary);
+      color: var(--bg-base);
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .secondary-sheet-btn {
+      width: 100%;
+      padding: 11px 16px;
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .dismiss-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding-top: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TIKTOK / IN-APP WEBVIEW INTERCEPTOR OVERLAY -->
+  <div id="webviewOverlay" class="webview-overlay" aria-hidden="true">
+    <div class="menu-pointer">
+      <div class="menu-pointer-text">
+        Jika tombol di bawah tertahan, ketuk menu <strong>•••</strong> di kanan atas lalu pilih <strong>Buka di Browser</strong>.
+      </div>
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="webview-sheet">
+      <span class="sheet-tag">DETEKSI IN-APP BROWSER</span>
+      <h2 class="sheet-title">Buka di Browser Sistem (Chrome)</h2>
+      <p class="sheet-desc">
+        Browser bawaan TikTok membatasi autentikasi akun Google &amp; Play Store. Buka halaman ini di Google Chrome agar proses gabung grup dan instalasi berjalan lancar.
+      </p>
+
+      <a id="openChromeBtn" href="#" class="primary-intent-btn">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="15 3 21 3 21 9" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="10" y1="14" x2="21" y2="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Buka Otomatis di Chrome
+      </a>
+
+      <button id="sheetCopyBtn" type="button" class="secondary-sheet-btn">
+        Salin Tautan Halaman
+      </button>
+
+      <button id="dismissOverlayBtn" type="button" class="dismiss-link">
+        Tetap lanjutkan di layar ini
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GR</div>
+        <span class="brand-name">Game Reaper</span>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        CLOSED BETA
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">GOOGLE PLAY CONSOLE // TESTING PROGRAM</div>
+      <h1 class="hero-title">Akses Pengujian Awal Game Reaper</h1>
+      <p class="hero-desc">
+        Undangan resmi pengujian tertutup (Closed Testing) di Android. Selesaikan 3 tahapan verifikasi di bawah secara berurutan untuk mengaktifkan akses unduhan di Google Play Store.
+      </p>
+    </section>
+
+    <!-- Technical Metadata -->
+    <section class="meta-grid" aria-label="Informasi Paket">
+      <div class="meta-cell">
+        <div class="meta-label">PACKAGE ID</div>
+        <div class="meta-value">com.gamereaper.id</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">PLATFORM</div>
+        <div class="meta-value">Android / Play</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">RETENSI UJI</div>
+        <div class="meta-value">Min. 14 Hari</div>
+      </div>
+    </section>
+
+    <!-- Sequential Steps -->
+    <div class="section-header">
+      <span class="section-title">Prosedur Aktivasi</span>
+      <span class="section-Caption">Estimasi &lt; 1 Menit</span>
+    </div>
+
+    <div class="steps-list">
+      <!-- STEP 01 -->
+      <article class="step-card active" id="card-step-1">
+        <div class="step-top">
+          <div class="step-title-group">
+            <span class="step-number">01</span>
+            <h2 class="step-title">Buka Akses Google Group</h2>
+          </div>
+        </div>
+        <p class="step-desc">
+          Masuk ke halaman grup tester resmi lalu tekan tombol <strong>"Join group"</strong> atau <strong>"Gabung ke grup"</strong> untuk mendaftarkan email Google Anda.
+        </p>
+        <a
+          href="https://groups.google.com/g/gamereaper"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="step-btn"
+          data-step="1"
+          data-intent-type="chrome"
+        >
+          <span class="btn-left">
+            <span>Buka Google Group</span>
+            <span class="btn-domain">groups.google.com</span>
+          </span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- STEP 02 -->
+      <article class="step-card" id="card-step-2">
+        <div class="step-top">
+          <div class="step-title-group">
+            <span class="step-number">02</span>
+            <h2 class="step-title">Aktifkan Status Penguji</h2>
+          </div>
+        </div>
+        <p class="step-desc">
+          Setelah bergabung di grup, buka halaman opt-in Google Play dan tekan tombol <strong>"Become a Tester"</strong> (Menjadi Penguji).
+        </p>
+        <a
+          href="https://play.google.com/apps/testing/com.gamereaper.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="step-btn"
+          data-step="2"
+          data-intent-type="chrome"
+        >
+          <span class="btn-left">
+            <span>Verifikasi Status Tester</span>
+            <span class="btn-domain">play.google.com</span>
+          </span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- STEP 03 -->
+      <article class="step-card" id="card-step-3">
+        <div class="step-top">
+          <div class="step-title-group">
+            <span class="step-number">03</span>
+            <h2 class="step-title">Instal via Google Play Store</h2>
+          </div>
+        </div>
+        <p class="step-desc">
+          Unduh dan pasang aplikasi <strong>Game Reaper</strong> langsung melalui aplikasi Google Play Store di perangkat Anda.
+        </p>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.gamereaper.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="step-btn"
+          data-step="3"
+          data-intent-type="playstore"
+        >
+          <span class="btn-left">
+            <span>Buka Google Play Store</span>
+            <span class="btn-domain">com.gamereaper.id</span>
+          </span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+    </div>
+
+    <!-- Requirements Notice -->
+    <section class="notice-card">
+      <div class="notice-header">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        Ketentuan Pengujian
+      </div>
+      <ul class="notice-list">
+        <li>Pastikan akun Google yang login di browser <strong>sama persis</strong> dengan akun utama di aplikasi Google Play Store Anda.</li>
+        <li>Biarkan aplikasi tetap terpasang selama minimal <strong>14 hari berturut-turut</strong> agar terhitung valid oleh sistem Google Play Console.</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Game Reaper Release Engineering</span>
+      <button type="button" id="footerCopyBtn" class="copy-url-btn">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="copyBtnLabel">Salin Link</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isAndroid = /android/i.test(ua);
+
+      // Deteksi spesifik TikTok (musical_ly, TikTok, BytedanceWebview) & In-App Browser populer lainnya
+      const isInAppBrowser = /(BytedanceWebview|musical_ly|TikTok|ByteLocale|Instagram|FBAN|FBAV|Line\/|MicroMessenger)/i.test(ua) ||
+        (isAndroid && /; wv\)/i.test(ua));
+
+      const currentUrl = window.location.href;
+      const cleanUrlNoProtocol = currentUrl.replace(/^https?:\/\//i, '');
+
+      // Fungsi pembuat Android Intent URI ke Google Chrome
+      function buildChromeIntent(targetUrl) {
+        const stripped = targetUrl.replace(/^https?:\/\//i, '');
+        const fallback = encodeURIComponent(targetUrl);
+        return `intent://${stripped}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end`;
+      }
+
+      // Fungsi pembuat Android Intent URI langsung ke aplikasi Google Play Store
+      function buildPlayStoreIntent(packageId, webFallbackUrl) {
+        const fallback = encodeURIComponent(webFallbackUrl);
+        return `intent://details?id=${packageId}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${fallback};end`;
+      }
+
+      const overlay = document.getElementById('webviewOverlay');
+      const openChromeBtn = document.getElementById('openChromeBtn');
+      const dismissOverlayBtn = document.getElementById('dismissOverlayBtn');
+
+      if (isInAppBrowser) {
+        // Set tombol utama di modal ke Intent Chrome
+        if (isAndroid) {
+          const chromeIntentUrl = buildChromeIntent(currentUrl);
+          openChromeBtn.setAttribute('href', chromeIntentUrl);
+
+          // Lapis 1: Coba auto-breakout ke Chrome saat halaman pertama kali dibuka di TikTok Android
+          setTimeout(function () {
+            window.location.href = chromeIntentUrl;
+          }, 120);
+        } else {
+          // Fallback iOS untuk skema googlechrome://
+          openChromeBtn.setAttribute('href', 'googlechrome://' + cleanUrlNoProtocol);
+        }
+
+        // Lapis 2: Tampilkan overlay bersih jika WebView menahan auto-redirect
+        overlay.classList.add('show');
+      }
+
+      dismissOverlayBtn.addEventListener('click', function () {
+        overlay.classList.remove('show');
+      });
+
+      // Lapis 3: Intersep tombol Step 01 - 03 & kelola progres state kartu
+      const stepButtons = document.querySelectorAll('.step-btn');
+      stepButtons.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          const stepNum = parseInt(btn.getAttribute('data-step'), 10);
+          const intentType = btn.getAttribute('data-intent-type');
+          const rawHref = btn.getAttribute('href');
+
+          // Update highlight kartu secara berurutan
+          const currentCard = document.getElementById('card-step-' + stepNum);
+          const nextCard = document.getElementById('card-step-' + (stepNum + 1));
+
+          if (currentCard) {
+            currentCard.classList.remove('active');
+            currentCard.classList.add('completed');
+          }
+          if (nextCard) {
+            nextCard.classList.add('active');
+          }
+
+          // Jika user masih di dalam Android In-App Browser dan menekan tombol step, paksa buka via Intent
+          if (isAndroid && isInAppBrowser) {
+            e.preventDefault();
+            if (intentType === 'playstore') {
+              window.location.href = buildPlayStoreIntent('com.gamereaper.id', rawHref);
+            } else {
+              window.location.href = buildChromeIntent(rawHref);
+            }
+          } else if (isAndroid && intentType === 'playstore') {
+            // Di browser biasa pun, arahkan Langkah 3 langsung ke native Google Play Store
+            e.preventDefault();
+            window.location.href = buildPlayStoreIntent('com.gamereaper.id', rawHref);
+          }
+        });
+      });
+
+      // Fungsi salin tautan halaman
+      function copyPageUrl(triggerElement) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentUrl).then(function () {
+            const originalText = triggerElement.innerText;
+            triggerElement.innerText = 'Tautan Tersalin';
+            setTimeout(function () {
+              triggerElement.innerText = originalText;
+            }, 2000);
+          });
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = currentUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          triggerElement.innerText = 'Tautan Tersalin';
+        }
+      }
+
+      document.getElementById('sheetCopyBtn').addEventListener('click', function () {
+        copyPageUrl(this);
+      });
+
+      document.getElementById('footerCopyBtn').addEventListener('click', function () {
+        copyPageUrl(document.getElementById('copyBtnLabel'));
+      });
+    })();
+  </script>
+</body>
+</html>
