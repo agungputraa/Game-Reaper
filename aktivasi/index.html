@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Reaper — PC USB Web Activator</title>
+  <meta name="description" content="Official Game Reaper PC WebUSB Activator. Activate persistent hardware bridge &amp; touch engine directly from Chrome or Edge via USB cable." />
+  <style>
+    :root {
+      --bg-0: #070a12;
+      --bg-1: #0d1322;
+      --bg-card: #11192c;
+      --border: #22304d;
+      --accent: #ff2a54;
+      --accent-soft: rgba(255, 42, 84, 0.16);
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --text-1: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 42, 84, 0.13), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.11), transparent 38%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1));
+      color: var(--text-1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2a54, #be123c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 24px rgba(255, 42, 84, 0.32);
+    }
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .brand p {
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(20, 29, 49, 0.94), rgba(13, 19, 34, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px var(--amber);
+      flex-shrink: 0;
+    }
+    .dot.ok { background: var(--green); box-shadow: 0 0 14px var(--green); }
+    .dot.err { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .status-title { font-size: 14px; font-weight: 700; }
+    .status-sub { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .step {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 11px;
+      background: rgba(10, 15, 28, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 42, 84, 0.5);
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-txt {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-2);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      flex: 1;
+      min-width: 220px;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2a54, #e11d48);
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.36);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-2);
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .console-wrap {
+      margin-top: 16px;
+      background: #060911;
+      border: 1px solid #1c2740;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #93c5fd;
+      max-height: 230px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .log-ok { color: #34d399; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #fb7185; }
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-3);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">GR</div>
+        <div>
+          <h1>Game Reaper Web Activator</h1>
+          <p id="subHeader">Aktivasi Cepat via Kabel Data PC (Android 8 – Android 16)</p>
+        </div>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btnId" onclick="setLang('id')">ID</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status-banner">
+        <div class="dot" id="statusDot"></div>
+        <div>
+          <div class="status-title" id="statusTitle">Siap Menghubungkan Perangkat USB</div>
+          <div class="status-sub" id="statusSub">Gunakan browser Google Chrome atau Microsoft Edge di PC/Laptop, lalu hubungkan HP dengan kabel data USB.</div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-txt" id="step1">Aktifkan <b>Opsi Developer</b> &amp; <b>USB Debugging</b> di HP Anda (untuk Xiaomi/HyperOS aktifkan juga <i>USB debugging Setelan Keamanan</i>).</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-txt" id="step2">Hubungkan HP ke PC memakai kabel data USB, pilih mode USB <b>Tanpa Transfer Data / Hanya Mengisi Daya</b> (atau PTP jika belum terbaca).</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-txt" id="step3">Klik tombol <b>Hubungkan &amp; Aktifkan Game Reaper</b> di bawah, pilih nama HP Anda pada popup browser PC.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-txt" id="step4">Centang &amp; ketuk <b>Izinkan (Allow)</b> pada popup <i>Izinkan USB debugging?</i> di layar HP. Setelah aktif, kabel aman dicabut!</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="btnActivate" onclick="startActivation()">Hubungkan &amp; Aktifkan Game Reaper</button>
+        <button class="btn-secondary" id="btnResetKey" onclick="resetSavedKey()">Reset Kunci USB</button>
+      </div>
+
+      <div class="console-wrap" id="logBox">[READY] Game Reaper WebUSB Activator v2.1 siap digunakan.</div>
+    </div>
+
+    <div class="footer-note" id="footerNote">
+      100% berjalan langsung di browser Anda melalui standar resmi W3C WebUSB tanpa mengunggah data ke server.<br/>
+      Jika muncul pesan "Unable to claim interface", tutup aplikasi ADB lain di PC (seperti Android Studio / Scrcpy) atau jalankan <code>adb kill-server</code>.
+    </div>
+  </div>
+
+<script>
+(() => {
+  const A_CNXN = 0x4e584e43;
+  const A_AUTH = 0x48545541;
+  const A_OPEN = 0x4e45504f;
+  const A_OKAY = 0x59414b4f;
+  const A_WRTE = 0x45545257;
+  const A_CLSE = 0x45534c43;
+  const ADB_VERSION = 0x01000000;
+  const ADB_MAXDATA = 4096;
+  const ADB_AUTH_TOKEN = 1;
+  const ADB_AUTH_SIGNATURE = 2;
+  const ADB_AUTH_RSAPUBLICKEY = 3;
+  const STORAGE_KEY = "gamereaper_webusb_rsa_jwk_v1";
+
+  // RFC 8017 ASN.1 DER DigestInfo prefix for SHA-1 (15 bytes)
+  const SHA1_DIGEST_PREFIX = new Uint8Array([
+    0x30, 0x21, 0x30, 0x09, 0x06, 0x05, 0x2b, 0x0e,
+    0x03, 0x02, 0x1a, 0x05, 0x00, 0x04, 0x14
+  ]);
+
+  const I18N = {
+    id: {
+      subHeader: "Aktivasi Cepat via Kabel Data PC (Android 8 – Android 16)",
+      readyTitle: "Siap Menghubungkan Perangkat USB",
+      readySub: "Gunakan browser Google Chrome atau Microsoft Edge di PC/Laptop, lalu hubungkan HP dengan kabel data USB.",
+      step1: "Aktifkan <b>Opsi Developer</b> &amp; <b>USB Debugging</b> di HP Anda (untuk Xiaomi/HyperOS aktifkan juga <i>USB debugging Setelan Keamanan</i>).",
+      step2: "Hubungkan HP ke PC memakai kabel data USB, pilih mode USB <b>Tanpa Transfer Data / Hanya Mengisi Daya</b> (atau PTP jika belum terbaca).",
+      step3: "Klik tombol <b>Hubungkan &amp; Aktifkan Game Reaper</b> di bawah, pilih nama HP Anda pada popup browser PC.",
+      step4: "Centang &amp; ketuk <b>Izinkan (Allow)</b> pada popup <i>Izinkan USB debugging?</i> di layar HP. Setelah aktif, kabel aman dicabut!",
+      btnActivate: "Hubungkan & Aktifkan Game Reaper",
+      btnActivating: "Sedang Mengaktifkan...",
+      btnReset: "Reset Kunci USB",
+      footer: "100% berjalan langsung di browser Anda melalui standar resmi W3C WebUSB tanpa mengunggah data ke server.<br/>Jika muncul pesan \"Unable to claim interface\", tutup aplikasi ADB lain di PC (seperti Android Studio / Scrcpy) atau jalankan <code>adb kill-server</code>.",
+      noWebUsb: "Browser ini belum mendukung WebUSB. Silakan buka halaman ini menggunakan Google Chrome atau Microsoft Edge di PC/Laptop.",
+      approvePhone: "Lihat layar HP Anda! Centang 'Selalu izinkan' lalu ketuk IZINKAN pada popup USB Debugging...",
+      successTitle: "Aktivasi Berhasil! Engine Game Reaper Aktif",
+      successSub: "Anda sekarang dapat mencabut kabel data USB. Buka aplikasi Game Reaper di HP — status Bridge akan otomatis Online!"
+    },
+    en: {
+      subHeader: "Instant Activation via PC USB Cable (Android 8 – Android 16)",
+      readyTitle: "Ready to Connect USB Device",
+      readySub: "Open this page in Google Chrome or Microsoft Edge on your PC/Mac, then connect your phone via USB cable.",
+      step1: "Enable <b>Developer Options</b> &amp; <b>USB Debugging</b> on your phone (on Xiaomi/HyperOS also enable <i>USB debugging Security settings</i>).",
+      step2: "Connect your phone to PC via USB cable and select <b>Charging Only / No Data Transfer</b> (or PTP if not listed).",
+      step3: "Click <b>Connect &amp; Activate Game Reaper</b> below and select your phone in the browser popup.",
+      step4: "Check &amp; tap <b>Allow</b> on the <i>Allow USB debugging?</i> prompt on your phone. Safe to unplug once finished!",
+      btnActivate: "Connect & Activate Game Reaper",
+      btnActivating: "Activating...",
+      btnReset: "Reset USB Key",
+      footer: "Runs 100% locally in your browser using official W3C WebUSB with zero server uploads.<br/>If you see \"Unable to claim interface\", close any running ADB software on PC (Android Studio / Scrcpy) or run <code>adb kill-server</code>.",
+      noWebUsb: "WebUSB is not supported in this browser. Please open this page in Google Chrome or Microsoft Edge on Desktop.",
+      approvePhone: "Check your phone screen! Check 'Always allow' and tap ALLOW on the USB Debugging prompt...",
+      successTitle: "Activation Complete! Game Reaper Engine Online",
+      successSub: "You may now unplug the USB cable. Open Game Reaper on your phone — Bridge status is now Active!"
+    }
+  };
+
+  let lang = "id";
+  let busy = false;
+
+  window.setLang = function(next) {
+    lang = next === "en" ? "en" : "id";
+    document.getElementById("btnId").classList.toggle("active", lang === "id");
+    document.getElementById("btnEn").classList.toggle("active", lang === "en");
+    const t = I18N[lang];
+    document.getElementById("subHeader").innerHTML = t.subHeader;
+    if (!busy) {
+      document.getElementById("statusTitle").textContent = t.readyTitle;
+      document.getElementById("statusSub").textContent = t.readySub;
+      document.getElementById("btnActivate").textContent = t.btnActivate;
+    }
+    document.getElementById("step1").innerHTML = t.step1;
+    document.getElementById("step2").innerHTML = t.step2;
+    document.getElementById("step3").innerHTML = t.step3;
+    document.getElementById("step4").innerHTML = t.step4;
+    document.getElementById("btnResetKey").textContent = t.btnReset;
+    document.getElementById("footerNote").innerHTML = t.footer;
+  };
+
+  function logLine(msg, cls = "") {
+    const box = document.getElementById("logBox");
+    const span = document.createElement("div");
+    if (cls) span.className = cls;
+    const now = new Date().toLocaleTimeString();
+    span.textContent = `[${now}] ${msg}`;
+    box.appendChild(span);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function setBanner(state, title, sub) {
+    const dot = document.getElementById("statusDot");
+    dot.className = "dot" + (state === "ok" ? " ok" : state === "err" ? " err" : "");
+    document.getElementById("statusTitle").textContent = title;
+    document.getElementById("statusSub").textContent = sub;
+  }
+
+  window.resetSavedKey = function() {
+    localStorage.removeItem(STORAGE_KEY);
+    logLine("Saved WebUSB RSA key cleared. Next connection will generate a fresh key.", "log-warn");
+  };
+
+  function b64UrlToBytes(b64u) {
+    const pad = "=".repeat((4 - (b64u.length % 4)) % 4);
+    const b64 = (b64u + pad).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(b64);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function bytesToBigInt(bytes) {
+    let hex = "";
+    for (let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, "0");
+    return hex ? BigInt("0x" + hex) : 0n;
+  }
+
+  function bigIntToFixedBE(val, len) {
+    let hex = val.toString(16);
+    if (hex.length % 2) hex = "0" + hex;
+    const raw = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < raw.length; i++) raw[i] = parseInt(hex.substr(i * 2, 2), 16);
+    if (raw.length === len) return raw;
+    if (raw.length > len) return raw.slice(raw.length - len);
+    const out = new Uint8Array(len);
+    out.set(raw, len - raw.length);
+    return out;
+  }
+
+  function bigIntToFixedLE(val, len) {
+    const out = new Uint8Array(len);
+    let tmp = val;
+    for (let i = 0; i < len && tmp > 0n; i++) {
+      out[i] = Number(tmp & 0xffn);
+      tmp >>= 8n;
+    }
+    return out;
+  }
+
+  function modPow(base, exp, mod) {
+    let res = 1n;
+    let b = ((base % mod) + mod) % mod;
+    let e = exp;
+    while (e > 0n) {
+      if (e & 1n) res = (res * b) % mod;
+      e >>= 1n;
+      b = (b * b) % mod;
+    }
+    return res;
+  }
+
+  function modInverse(a, m) {
+    let m0 = m, x0 = 0n, x1 = 1n;
+    let aa = ((a % m) + m) % m;
+    while (aa > 1n) {
+      const q = aa / m0;
+      [aa, m0] = [m0, aa % m0];
+      [x0, x1] = [x1 - q * x0, x0];
+    }
+    return x1 < 0n ? x1 + m : x1;
+  }
+
+  async function loadOrCreateAdbKey() {
+    let jwk = null;
+    try {
+      const cached = localStorage.getItem(STORAGE_KEY);
+      if (cached) jwk = JSON.parse(cached);
+    } catch (_) {}
+
+    if (!jwk || !jwk.n || !jwk.d) {
+      logLine("Generating 2048-bit RSA ADB authentication keypair...");
+      const kp = await crypto.subtle.generateKey(
+        { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+        true,
+        ["sign", "verify"]
+      );
+      jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(jwk)); } catch (_) {}
+    }
+
+    const n = bytesToBigInt(b64UrlToBytes(jwk.n));
+    const e = bytesToBigInt(b64UrlToBytes(jwk.e));
+    const d = bytesToBigInt(b64UrlToBytes(jwk.d));
+    const p = jwk.p ? bytesToBigInt(b64UrlToBytes(jwk.p)) : 0n;
+    const q = jwk.q ? bytesToBigInt(b64UrlToBytes(jwk.q)) : 0n;
+    const dp = jwk.dp ? bytesToBigInt(b64UrlToBytes(jwk.dp)) : 0n;
+    const dq = jwk.dq ? bytesToBigInt(b64UrlToBytes(jwk.dq)) : 0n;
+    const qi = jwk.qi ? bytesToBigInt(b64UrlToBytes(jwk.qi)) : 0n;
+
+    // Build 524-byte AOSP Montgomery RSAPublicKey struct
+    const words = 64;
+    const bytesLen = 256;
+    const r32 = 1n << 32n;
+    const n0inv = Number((r32 - modInverse(n % r32, r32)) % r32);
+    const r = 1n << 2048n;
+    const rr = (r * r) % n;
+
+    const struct = new Uint8Array(524);
+    const dv = new DataView(struct.buffer);
+    dv.setUint32(0, words, true);
+    dv.setUint32(4, n0inv >>> 0, true);
+    struct.set(bigIntToFixedLE(n, bytesLen), 8);
+    struct.set(bigIntToFixedLE(rr, bytesLen), 8 + bytesLen);
+    dv.setUint32(8 + bytesLen * 2, Number(e), true);
+
+    let bin = "";
+    for (let i = 0; i < struct.length; i++) bin += String.fromCharCode(struct[i]);
+    const pubPayloadStr = btoa(bin) + " GameReaper@WebActivator\0";
+    const pubPayload = new TextEncoder().encode(pubPayloadStr);
+
+    function signToken(tokenBytes) {
+      // PKCS#1 v1.5 block: 0x00 0x01 [0xFF * (256 - 3 - 15 - token.length)] 0x00 [15B prefix] [20B token]
+      const tLen = SHA1_DIGEST_PREFIX.length + tokenBytes.length;
+      const psLen = 256 - 3 - tLen;
+      const em = new Uint8Array(256);
+      em[0] = 0x00;
+      em[1] = 0x01;
+      em.fill(0xff, 2, 2 + psLen);
+      em[2 + psLen] = 0x00;
+      em.set(SHA1_DIGEST_PREFIX, 3 + psLen);
+      em.set(tokenBytes, 3 + psLen + SHA1_DIGEST_PREFIX.length);
+
+      const m = bytesToBigInt(em);
+      let s;
+      if (p > 0n && q > 0n && dp > 0n && dq > 0n && qi > 0n) {
+        const s1 = modPow(m, dp, p);
+        const s2 = modPow(m, dq, q);
+        let h = ((s1 - s2) * qi) % p;
+        if (h < 0n) h += p;
+        s = s2 + h * q;
+      } else {
+        s = modPow(m, d, n);
+      }
+      return bigIntToFixedBE(s, 256);
+    }
+
+    return { pubPayload, signToken };
+  }
+
+  async function sendPacket(dev, epOut, pktSize, cmd, arg0, arg1, payload = new Uint8Array(0)) {
+    let sum = 0;
+    for (let i = 0; i < payload.length; i++) sum = (sum + payload[i]) >>> 0;
+    const hdr = new ArrayBuffer(24);
+    const dv = new DataView(hdr);
+    dv.setUint32(0, cmd >>> 0, true);
+    dv.setUint32(4, arg0 >>> 0, true);
+    dv.setUint32(8, arg1 >>> 0, true);
+    dv.setUint32(12, payload.length >>> 0, true);
+    dv.setUint32(16, sum >>> 0, true);
+    dv.setUint32(20, (~cmd) >>> 0, true);
+
+    await dev.transferOut(epOut, hdr);
+    if (payload.length > 0) {
+      await dev.transferOut(epOut, payload);
+      if (pktSize > 0 && payload.length % pktSize === 0) {
+        await dev.transferOut(epOut, new Uint8Array(0));
+      }
+    }
+  }
+
+  async function readPacket(dev, epIn) {
+    const hRes = await dev.transferIn(epIn, 24);
+    if (!hRes.data || hRes.data.byteLength < 24) return null;
+    const dv = hRes.data;
+    const cmd = dv.getUint32(0, true);
+    const arg0 = dv.getUint32(4, true);
+    const arg1 = dv.getUint32(8, true);
+    const len = dv.getUint32(12, true);
+    let payload = new Uint8Array(0);
+    if (len > 0 && len <= 262144) {
+      const chunks = [];
+      let got = 0;
+      while (got < len) {
+        const dRes = await dev.transferIn(epIn, len - got);
+        if (!dRes.data || dRes.data.byteLength === 0) break;
+        const part = new Uint8Array(dRes.data.buffer, dRes.data.byteOffset, dRes.data.byteLength);
+        chunks.push(part);
+        got += part.length;
+      }
+      payload = new Uint8Array(got);
+      let off = 0;
+      for (const c of chunks) { payload.set(c, off); off += c.length; }
+    }
+    return { cmd, arg0, arg1, payload };
+  }
+
+  function findAdbInterface(dev) {
+    for (const cfg of dev.configurations) {
+      for (const iface of cfg.interfaces) {
+        for (const alt of iface.alternates) {
+          if (alt.interfaceClass === 0xff && alt.interfaceSubclass === 0x42 && alt.interfaceProtocol === 0x01) {
+            let epIn = null, epOut = null, pktSize = 512;
+            for (const ep of alt.endpoints) {
+              if (ep.type === "bulk") {
+                if (ep.direction === "in") epIn = ep.endpointNumber;
+                if (ep.direction === "out") { epOut = ep.endpointNumber; pktSize = ep.packetSize || 512; }
+              }
+            }
+            if (epIn !== null && epOut !== null) {
+              return { configValue: cfg.configurationValue, interfaceNumber: iface.interfaceNumber, alternateSetting: alt.alternateSetting, epIn, epOut, pktSize };
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function buildBootstrapShellCommand() {
+    return (
+      "APK=$(pm path com.gamereaper.id 2>/dev/null | head -n 1 | cut -d: -f2 | tr -d '\\r'); " +
+      "if [ -z \"$APK\" ]; then echo REAPER_PKG_NOT_INSTALLED; exit 0; fi; " +
+      "MODEL=$(getprop ro.product.model 2>/dev/null | tr -d '\\r'); " +
+      "REL=$(getprop ro.build.version.release 2>/dev/null | tr -d '\\r'); " +
+      "echo \"DEVICE_INFO=$MODEL (Android $REL)\"; " +
+      "PUID=$(stat -c %u /data/data/com.gamereaper.id 2>/dev/null); " +
+      "if [ -z \"$PUID\" ]; then PUID=$(pm list packages -U com.gamereaper.id 2>/dev/null | sed -n 's/.*uid://p' | head -n 1 | tr -d '\\r'); fi; " +
+      "NDIR=$(dirname \"$APK\")/lib/arm64; [ ! -d \"$NDIR\" ] && NDIR=$(dirname \"$APK\")/lib/arm; " +
+      "TOK=$(cat /data/local/tmp/.reaper_token 2>/dev/null | tr -d '\\r\\n'); " +
+      "if [ ${#TOK} -lt 16 ]; then TOK=\"gr-web-$(date +%s)-8c41e9a7b2d5\"; echo \"$TOK\" > /data/local/tmp/.reaper_token 2>/dev/null; fi; " +
+      "chmod 644 /data/local/tmp/.reaper_token 2>/dev/null; " +
+      "cmd deviceidle whitelist +com.gamereaper.id >/dev/null 2>&1 || dumpsys deviceidle whitelist +com.gamereaper.id >/dev/null 2>&1; " +
+      "cmd appops set com.gamereaper.id SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1; " +
+      "cmd appops set com.gamereaper.id RUN_IN_BACKGROUND allow >/dev/null 2>&1; " +
+      "cmd appops set com.gamereaper.id RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1; " +
+      "cmd appops set com.gamereaper.id WAKE_LOCK allow >/dev/null 2>&1; " +
+      "pkill -f '[g]ame-reaper-core' 2>/dev/null || true; " +
+      "mkdir -p /data/local/tmp/dalvik-cache 2>/dev/null; " +
+      "export ANDROID_DATA=/data/local/tmp; " +
+      "export LD_LIBRARY_PATH=\"$NDIR:/data/local/tmp:/system/lib64:/system/lib\"; " +
+      "setprop service.adb.tcp.port 5555 2>/dev/null || true; " +
+      "APP_PROC=/system/bin/app_process; [ -x /system/bin/app_process64 ] && APP_PROC=/system/bin/app_process64; " +
+      "(export CLASSPATH=\"$APK\"; if command -v setsid >/dev/null 2>&1; then " +
+      "setsid $APP_PROC -Djava.library.path=\"$NDIR:/data/local/tmp:/system/lib64:/system/lib\" /system/bin --nice-name=game-reaper-core com.gamereaper.id.engine.ReaperShellDaemon $PUID --token=$TOK </dev/null >/dev/null 2>&1 & " +
+      "else nohup $APP_PROC -Djava.library.path=\"$NDIR:/data/local/tmp:/system/lib64:/system/lib\" /system/bin --nice-name=game-reaper-core com.gamereaper.id.engine.ReaperShellDaemon $PUID --token=$TOK </dev/null >/dev/null 2>&1 & fi); " +
+      "sleep 1; echo REAPER_WEB_ACTIVATED_OK"
+    );
+  }
+
+  window.startActivation = async function() {
+    const t = I18N[lang];
+    if (!navigator.usb) {
+      setBanner("err", "WebUSB Tidak Tersedia", t.noWebUsb);
+      logLine(t.noWebUsb, "log-err");
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    const btn = document.getElementById("btnActivate");
+    btn.disabled = true;
+    btn.textContent = t.btnActivating;
+
+    let dev = null;
+    let adbInfo = null;
+    try {
+      logLine("Opening USB device selector...");
+      dev = await navigator.usb.requestDevice({
+        filters: [{ classCode: 0xff, subclassCode: 0x42, protocolCode: 0x01 }]
+      });
+      logLine(`Selected device: ${dev.productName || "Android Phone"} (${dev.manufacturerName || "USB"})`);
+
+      await dev.open();
+      adbInfo = findAdbInterface(dev);
+      if (!adbInfo) {
+        throw new Error("ADB interface not found. Ensure USB Debugging is ON in Developer Options.");
+      }
+      if (!dev.configuration || dev.configuration.configurationValue !== adbInfo.configValue) {
+        await dev.selectConfiguration(adbInfo.configValue);
+      }
+      await dev.claimInterface(adbInfo.interfaceNumber);
+      if (adbInfo.alternateSetting !== 0) {
+        await dev.selectAlternateInterface(adbInfo.interfaceNumber, adbInfo.alternateSetting);
+      }
+      logLine("USB ADB bulk interface claimed successfully.", "log-ok");
+
+      const { pubPayload, signToken } = await loadOrCreateAdbKey();
+      const banner = new TextEncoder().encode("host::features=shell_v2,cmd\0");
+      await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_CNXN, ADB_VERSION, ADB_MAXDATA, banner);
+
+      let connected = false;
+      let triedSig = false;
+      let sentPub = false;
+
+      for (let i = 0; i < 24; i++) {
+        const pkt = await readPacket(dev, adbInfo.epIn);
+        if (!pkt) continue;
+        if (pkt.cmd === A_CNXN) {
+          const peerInfo = new TextDecoder().decode(pkt.payload).replace(/\0/g, "");
+          logLine(`ADB Handshake Authenticated: ${peerInfo}`, "log-ok");
+          connected = true;
+          break;
+        }
+        if (pkt.cmd === A_AUTH && pkt.arg0 === ADB_AUTH_TOKEN) {
+          if (!triedSig) {
+            triedSig = true;
+            const sig = signToken(pkt.payload);
+            await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
+          } else if (!sentPub) {
+            sentPub = true;
+            setBanner("warn", "Menunggu Persetujuan di Layar HP", t.approvePhone);
+            logLine(t.approvePhone, "log-warn");
+            await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_AUTH, ADB_AUTH_RSAPUBLICKEY, 0, pubPayload);
+          }
+        }
+      }
+
+      if (!connected) {
+        throw new Error("USB Debugging authorization timed out. Tap ALLOW on your phone and click Activate again.");
+      }
+
+      logLine("Bootstrapping persistent Game Reaper Hardware Engine...");
+      const shellCmd = new TextEncoder().encode("shell:" + buildBootstrapShellCommand() + "\0");
+      await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_OPEN, 21, 0, shellCmd);
+
+      let output = "";
+      for (let s = 0; s < 28; s++) {
+        const spkt = await readPacket(dev, adbInfo.epIn);
+        if (!spkt) break;
+        if (spkt.cmd === A_OKAY) continue;
+        if (spkt.cmd === A_WRTE) {
+          const text = new TextDecoder().decode(spkt.payload);
+          output += text;
+          await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_OKAY, 21, spkt.arg0);
+          if (output.includes("REAPER_WEB_ACTIVATED_OK") || output.includes("REAPER_PKG_NOT_INSTALLED")) {
+            await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_CLSE, 21, spkt.arg0);
+            break;
+          }
+        } else if (spkt.cmd === A_CLSE) {
+          await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_CLSE, 21, spkt.arg0);
+          break;
+        }
+      }
+
+      if (output.includes("REAPER_PKG_NOT_INSTALLED")) {
+        throw new Error("Game Reaper (com.gamereaper.id) belum terpasang di HP tersebut.");
+      }
+
+      const devMatch = output.match(/DEVICE_INFO=([^\n\r]+)/);
+      if (devMatch) logLine(`Target Device: ${devMatch[1]}`, "log-ok");
+
+      // Enable TCP/IP 5555 secondary channel as well
+      const tcpPayload = new TextEncoder().encode("tcpip:5555\0");
+      await sendPacket(dev, adbInfo.epOut, adbInfo.pktSize, A_OPEN, 22, 0, tcpPayload);
+      try { await readPacket(dev, adbInfo.epIn); } catch (_) {}
+
+      setBanner("ok", t.successTitle, t.successSub);
+      logLine("SUCCESS: Persistent Game Reaper Core + TCP/IP 5555 active! Safe to unplug USB cable.", "log-ok");
+    } catch (err) {
+      const msg = (err && err.message) ? err.message : String(err);
+      setBanner("err", "Aktivasi Belum Selesai", msg);
+      logLine(`ERROR: ${msg}`, "log-err");
+    } finally {
+      if (dev) {
+        try { if (adbInfo) await dev.releaseInterface(adbInfo.interfaceNumber); } catch (_) {}
+        try { await dev.close(); } catch (_) {}
+      }
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = I18N[lang].btnActivate;
+    }
+  };
+})();
+</script>
+</body>
+</html>
